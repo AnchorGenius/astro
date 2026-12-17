@@ -1,0 +1,23 @@
+{
+  "version": "2.0",
+  "framework": "astro",
+  "base": "/",
+  "trailing_slash": "never",
+  "routes": {
+    "/about": {
+      "file": "src/pages/about.astro",
+      "collection": null,
+      "source_type": "astro_component"
+    },
+    "/blog/grinder-calibration": {
+      "file": "src/content/blog/custom-slug-post.mdx",
+      "collection": "blog",
+      "source_type": "file"
+    },
+    "/blog/pour-over-basics": {
+      "file": "src/content/blog/pour-over-basics.md",
+      "collection": "blog",
+      "source_type": "file"
+    }
+  }
+}

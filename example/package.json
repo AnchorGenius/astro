@@ -1,0 +1,16 @@
+{
+  "name": "anchorgenius-astro-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "verify:manifest": "node verify-example.ts"
+  },
+  "dependencies": {
+    "@anchorgenius/astro": "file:..",
+    "@astrojs/mdx": "^4.0.0",
+    "astro": "^5.0.0"
+  }
+}

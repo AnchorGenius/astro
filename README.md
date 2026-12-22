@@ -10,6 +10,10 @@ Build-time Astro integration that emits a deterministic `.anchorgenius/url-map.j
 
 ## Install and Configure
 
+```bash
+npm install -D @anchorgenius/astro
+```
+
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
@@ -29,15 +33,18 @@ export default defineConfig({
 });
 ```
 
-Run `astro build` (or `anchorgenius-astro map`) and commit `.anchorgenius/url-map.json`.
+Run `astro build` (or `npx anchorgenius-astro map`) and commit `.anchorgenius/url-map.json`. You can verify the committed manifest in CI with `npx anchorgenius-astro verify`.
 
 Then connect your GitHub repository in AnchorGenius with `driver: "github"` and `config.framework: "astro"`.
 
 See [`example/README.md`](./example/README.md) for a complete runnable Astro 5 site and end-to-end verification script.
 
-## Running Tests
+## Build and Tests
+
+Consuming the compiled package requires Node 20 or newer. Running the TypeScript test suite directly from source requires Node 22.18 or newer:
 
 ```bash
 npm test
 npm run verify:example
+npm run build
 ```

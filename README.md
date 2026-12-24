@@ -33,9 +33,18 @@ export default defineConfig({
 });
 ```
 
-Run `astro build` (or `npx anchorgenius-astro map`) and commit `.anchorgenius/url-map.json`. You can verify the committed manifest in CI with `npx anchorgenius-astro verify`.
+Run `astro build` to emit `.anchorgenius/url-map.json` from your `astro.config.mjs` options, and commit that file to your repository.
 
-Then connect your GitHub repository in AnchorGenius with `driver: "github"` and `config.framework: "astro"`.
+To run the standalone CLI outside `astro build`, pass `--config <json-file>` with the same JSON options (for example `collections`, `base`, `trailingSlash`, and `srcDir`), because the CLI does not read `astro.config.mjs` directly:
+
+```bash
+npx anchorgenius-astro map --config ./anchorgenius-astro.config.json
+npx anchorgenius-astro verify --config ./anchorgenius-astro.config.json
+```
+
+Without `--config`, the CLI scans only `src/pages/`. If you keep options only in `astro.config.mjs` (or filter routes in `getStaticPaths()`), verify the committed manifest in CI by running `astro build` followed by `git diff --exit-code .anchorgenius/url-map.json`.
+
+Then connect your repository in AnchorGenius with `driver: "github"` or `driver: "gitlab"` and `config.framework: "astro"`.
 
 See [`example/README.md`](./example/README.md) for a complete runnable Astro 5 site and end-to-end verification script.
 
